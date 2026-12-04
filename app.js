@@ -44,3 +44,15 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setDashView(b.
 el('backSite').onclick=()=>modal('dashboard',false);el('dashAdd').onclick=()=>{modal('dashboard',false);modal('itemBox')};
 el('logout').onclick=async()=>{if(db)await db.auth.signOut();user=null;el('login').textContent='Log in';el('login').onclick=()=>auth('login');modal('dashboard',false)};
 (async()=>{if(db){let r=await db.auth.getSession();user=r.data.session?.user||null;if(user){el('login').textContent='Dashboard';el('login').onclick=openDashboard}}await load()})();
+
+
+// Multilingual ReUseMap AI assistant (secure Supabase Edge Function)
+const aiLauncher=el('aiLauncher'),aiPanel=el('aiPanel'),aiMessages=el('aiMessages');
+function addAiBubble(text,kind='bot'){const b=document.createElement('div');b.className='ai-bubble '+(kind==='user'?'ai-user':'ai-bot');b.textContent=text;aiMessages.appendChild(b);aiMessages.scrollTop=aiMessages.scrollHeight;return b}
+aiLauncher.onclick=()=>{aiPanel.classList.remove('hidden');el('aiQuestion').focus()};
+el('aiClose').onclick=()=>aiPanel.classList.add('hidden');
+el('aiForm').onsubmit=async e=>{e.preventDefault();const q=el('aiQuestion').value.trim();if(!q)return;addAiBubble(q,'user');el('aiQuestion').value='';const waiting=addAiBubble('Thinking…');el('aiSend').disabled=true;
+ try{if(!db)throw new Error('The AI service is not connected yet.');const {data,error}=await db.functions.invoke('reusemap-ai',{body:{message:q}});if(error)throw error;if(!data?.reply)throw new Error(data?.error||'No reply received.');waiting.textContent=data.reply;}
+ catch(err){waiting.textContent='The AI assistant is not set up yet. Please try again later.';console.error('ReUseMap AI:',err);}
+ finally{el('aiSend').disabled=false;el('aiQuestion').focus();}
+};
