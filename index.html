@@ -1,80 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Give useful things a second life. Find and share free items in your community.">
-  <title>ReUseMap — Give things a second life</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">↗</span><span>ReUse<span class="brand-green">Map</span><small>GOOD THINGS, PASSED ON</small></span></a>
-  <nav><a href="#browse">Explore items</a><a href="#how">How it works</a></nav>
-  <div class="account-actions"><span id="user-label" class="user-label"></span><button id="login-open" class="btn btn-outline">Log in</button><button id="signup-open" class="btn btn-dark">Join free</button><button id="logout" class="btn btn-outline hidden">Log out</button></div>
-</header>
-<main>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="pulse"></span> A COMMUNITY THAT SHARES</div>
-      <h1>One person's unused<br>is another person's <em>useful.</em></h1>
-      <p>Pass on the things you no longer need. Find something useful nearby. No selling, no bargaining — just a little more sharing.</p>
-      <div class="hero-actions"><a class="btn btn-green" href="#browse">Find free items <span>↗</span></a><button class="btn btn-white" id="post-hero">Give something away <span>＋</span></button></div>
-      <div class="trust-line"><span>♻</span> Keep good things in use, and out of landfills.</div>
-    </div>
-    <div class="hero-art">
-      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-      <div class="art-card card-book"><span>📚</span><b>Books</b><small>Pass on a story</small></div>
-      <div class="art-card card-plant"><span>🪴</span><b>Home & living</b><small>Make room for new</small></div>
-      <div class="art-card card-cycle"><span>🚲</span><b>Sports & outdoors</b><small>Ready for another ride</small></div>
-      <div class="art-center"><span>♻</span><b>Reuse more.</b><b>Waste less.</b></div>
-      <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
-    </div>
-  </section>
-  <section class="impact-strip">
-    <div><strong>Give freely</strong><span>No price tags or payments</span></div><div><strong>Find locally</strong><span>Discover items in your area</span></div><div><strong>Keep it circular</strong><span>Help useful things live longer</span></div>
-  </section>
-  <section id="browse" class="browse-section">
-    <div class="section-heading"><div><div class="eyebrow">THE COMMUNITY SHELF</div><h2>Find your next useful thing.</h2><p>Everything listed here is offered for free.</p></div><button class="btn btn-dark" id="post-browse">＋ List an item</button></div>
-    <div class="filters">
-      <label class="searchbox"><span>⌕</span><input id="search" placeholder="Search books, furniture, gadgets…"></label>
-      <select id="category"><option value="">All categories</option><option>Books & learning</option><option>Home & furniture</option><option>Electronics</option><option>Clothing</option><option>Kids & toys</option><option>Sports & outdoors</option><option>Kitchen</option><option>Other</option></select>
-      <select id="condition"><option value="">Any condition</option><option>Like new</option><option>Good</option><option>Used</option></select>
-      <select id="sort"><option value="new">Recently added</option><option value="old">Oldest first</option></select>
-    </div>
-    <div id="status-note" class="notice">Connect your free database to publish and discover community listings. Sample cards below show how the site works.</div>
-    <div id="items-grid" class="items-grid"></div>
-    <div id="empty-state" class="empty-state hidden"><div>🌱</div><h3>No items found</h3><p>Try another search or category.</p></div>
-  </section>
-  <section id="how" class="how-section">
-    <div class="eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. A better kind of sharing.</h2>
-    <div class="steps">
-      <article><div class="step-no">01</div><div class="step-icon">📸</div><h3>List what you can share</h3><p>Add a photo, a short description and your area. Listing is free.</p></article>
-      <article><div class="step-no">02</div><div class="step-icon">🔎</div><h3>Find something useful</h3><p>Browse items offered by people in your community.</p></article>
-      <article><div class="step-no">03</div><div class="step-icon">🤝</div><h3>Connect and collect</h3><p>Send a request. Agree on a safe public handover place.</p></article>
-    </div>
-  </section>
-  <section class="safety"><div class="safety-icon">🛡️</div><div><h3>Share thoughtfully. Meet safely.</h3><p>Never share passwords, OTPs or payment details. Arrange collection in a public place, take someone along if possible, and report suspicious listings.</p></div></section>
-</main>
-<footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>ReUse<span class="brand-green">Map</span><small>GOOD THINGS, PASSED ON</small></span></a><span>Made for communities. Built to keep useful things moving.</span><span>© 2026 ReUseMap</span></footer>
-
-<div id="auth-modal" class="modal hidden"><div class="modal-panel"><button class="close" data-close="auth-modal">×</button><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h2 id="auth-title">Join ReUseMap</h2><p id="auth-subtitle">Create a free account to share or request items.</p><form id="auth-form"><label>Email<input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label><button class="btn btn-green full" id="auth-submit">Create account</button></form><p class="switch-auth" id="auth-switch">Already a member? <button type="button" id="switch-to-login">Log in</button></p><div id="auth-message" class="form-message"></div></div></div>
-
-<div id="post-modal" class="modal hidden"><div class="modal-panel modal-wide"><button class="close" data-close="post-modal">×</button><div class="eyebrow">PASS IT FORWARD</div><h2>List something useful.</h2><p>Only list items that are safe, legal and genuinely free.</p>
-<form id="post-form" class="form-grid">
-<label class="span-two">Item name<input id="item-title" maxlength="80" required placeholder="e.g. Engineering textbooks"></label>
-<label>Category<select id="item-category" required><option value="">Choose category</option><option>Books & learning</option><option>Home & furniture</option><option>Electronics</option><option>Clothing</option><option>Kids & toys</option><option>Sports & outdoors</option><option>Kitchen</option><option>Other</option></select></label>
-<label>Condition<select id="item-condition" required><option value="">Choose condition</option><option>Like new</option><option>Good</option><option>Used</option></select></label>
-<label class="span-two">Description<textarea id="item-description" maxlength="500" rows="3" required placeholder="Describe the item honestly, including any defects."></textarea></label>
-<label>Area / neighbourhood<input id="item-area" maxlength="80" required placeholder="e.g. Singasandra"></label>
-<label>City<input id="item-city" maxlength="60" value="Bengaluru" required></label>
-<label class="span-two">Photo (optional)<input id="item-image" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG or WebP; keep it under 3 MB.</small></label>
-<div class="span-two"><button class="btn btn-green full" type="submit">Publish free listing</button><div id="post-message" class="form-message"></div></div>
-</form></div></div>
-
-<div id="request-modal" class="modal hidden"><div class="modal-panel"><button class="close" data-close="request-modal">×</button><div class="eyebrow">ASK FOR THIS ITEM</div><h2>Send a request</h2><p id="request-item-name"></p><form id="request-form"><label>Message to the giver<textarea id="request-message" rows="4" maxlength="400" required placeholder="Hi! I would love to collect this item. Is it still available?"></textarea></label><button class="btn btn-green full">Send request</button><div id="request-feedback" class="form-message"></div></form></div></div>
-<div id="toast" class="toast"></div>
-<script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d32"><meta name="description" content="Give useful things a second life. Share, discover and request free items nearby."><title>ReUseMap — Give things a second life</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><header><a class="brand" href="#">↗ ReUse<span>Map</span></a><nav><a href="#explore">Explore</a><a href="#how">How it works</a><a href="#safety">Safety</a></nav><div><button class="quiet" id="login">Log in</button><button class="dark" id="join">Join free ↗</button></div></header>
+<main><section class="hero"><div><small>✳ A LITTLE LESS WASTE, A LOT MORE COMMUNITY</small><h1>One person's<br><i>unused</i> is another's<br>new favourite.</h1><p>Pass on things you no longer need. Find useful items nearby. Keep good stuff in use — for free.</p><button class="lime" id="give">Give something away ↗</button> <a href="#explore">Find something useful ↓</a><div class="note">🌱 Good things deserve a second life.</div></div><div class="art"><div class="circle">📦</div><aside>🪑 <b>Still useful.</b><br><small>Just needs a new home.</small></aside><label>PASS IT ON · NOT TO LANDFILL</label></div></section>
+<div class="ticker">♻ KEEP GOOD THINGS MOVING　 ✳ FREE TO GIVE　 ↗ FIND NEAR YOU　 ♡ BUILT FOR COMMUNITY</div>
+<section id="explore"><div class="heading"><div><small>THE COMMUNITY SHELF</small><h2>Find your next <i>good thing.</i></h2><p>Browse items people are ready to pass on.</p></div><button class="dark" id="list">＋ List an item</button></div><div class="tools"><input id="search" placeholder="Search books, furniture, gadgets…"><div id="filters"><button class="active" data-cat="All">All</button><button data-cat="Furniture">Furniture</button><button data-cat="Books">Books</button><button data-cat="Electronics">Electronics</button><button data-cat="Home">Home</button><button data-cat="Other">Other</button></div></div><div class="grid" id="items"></div><p class="footnote" id="status">Preview examples are shown. Connect the shared database to publish live listings.</p></section>
+<section id="how" class="how"><small>THREE LITTLE STEPS</small><h2>Sharing is <i>that simple.</i></h2><div class="steps"><article><b>01</b><div>📸</div><h3>List what you have</h3><p>Add a photo, a short description and your general area. It's always free.</p></article><article><b>02</b><div>🔎</div><h3>Find what you need</h3><p>Explore useful things shared by people in your community.</p></article><article><b>03</b><div>🤝</div><h3>Connect & pass it on</h3><p>Send a request and agree on a safe public pickup place.</p></article></div></section>
+<section id="safety" class="safety"><div>🛡️</div><article><small>A QUICK COMMUNITY REMINDER</small><h2>Kindness, with <i>common sense.</i></h2><p>Meet in a public place, bring someone along when possible, and don't share sensitive personal information. Check an item before accepting it. ReUseMap does not verify users or guarantee item condition.</p></article></section>
+<section class="closing"><div><small>YOUR CUPBOARD CALLED.</small><h2>Someone could use<br>what you don't.</h2></div><button class="lime" id="give2">Pass it on ↗</button></section></main><footer><a class="brand" href="#">↗ ReUse<span>Map</span></a><span>Less waste. More shared good.</span><span>Made for communities ♡</span></footer>
+<div class="modal hidden" id="authBox"><div class="panel"><button class="x" data-x>×</button><small>WELCOME TO THE COMMUNITY</small><h2 id="authTitle">Join ReUseMap</h2><form id="authForm"><input id="email" type="email" placeholder="Email address" required><input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required><button class="dark">Continue ↗</button></form><p id="authMsg"></p><p><button class="quiet" id="toggleAuth">Already have an account? Log in</button></p></div></div>
+<div class="modal hidden" id="itemBox"><div class="panel"><button class="x" data-x>×</button><small>GIVE SOMETHING A NEW HOME</small><h2>List an item</h2><form id="itemForm"><input id="name" placeholder="Item name" required maxlength="70"><select id="category"><option>Furniture</option><option>Books</option><option>Electronics</option><option>Home</option><option>Other</option></select><input id="area" placeholder="General area, e.g. Singasandra" required><textarea id="desc" placeholder="Description"></textarea><button class="dark">Publish listing ↗</button></form><p id="itemMsg"></p></div></div>
+<div class="modal hidden" id="requestBox"><div class="panel"><button class="x" data-x>×</button><small>GOOD FIND!</small><h2>Request this item</h2><p id="requestName"></p><form id="requestForm"><textarea id="message" placeholder="Write a short message…" required></textarea><button class="dark">Send request ↗</button></form><p id="requestMsg"></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script></body></html>

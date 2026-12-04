@@ -1,20 +1,11 @@
 # ReUseMap
+A community reuse and giveaway website: list useful items for free, discover items, and send requests to givers.
 
-**Give useful things a second life.** ReUseMap is a community reuse platform where people can offer usable items for free, discover local giveaways, and request items.
+## Publish the website
+Open **Settings → Pages** in this repository. Choose **Deploy from a branch**, select **main** and **/(root)**, then Save. GitHub Pages will show the public URL.
 
-## Features in this starter
-- Responsive public browse page with search and category/condition filters
-- Sample listings for preview mode
-- Email/password sign-up and login using Supabase Auth
-- Authenticated item listing with optional image upload
-- Item request submission
-- Row Level Security policies for items, requests and image storage
+## Enable shared accounts and listings
+GitHub Pages hosts the frontend only. To share accounts, listings and requests across visitors, create a free Supabase project, run `supabase/schema.sql` in SQL Editor, then add your Project URL and anon/publishable key to the constants at the top of `app.js`. Never put a service-role key in browser code. Until configured, preview examples are shown; preview-created items are not shared with other visitors. Free-plan quotas apply.
 
-## Stack
-HTML, CSS, JavaScript, Supabase (Auth, Postgres, Storage), GitHub Pages.
-
-## Important status
-The website frontend is published from this repository when GitHub Pages is enabled. The live database is **not connected yet**: the Supabase URL and publishable key in `app.js` are placeholders. Until those are configured, the website shows demo listings and sign-up/listing/request actions will not persist.
-
-## Setup
-See [SETUP.md](SETUP.md). Run [supabase/schema.sql](supabase/schema.sql) in the Supabase SQL Editor. Never put a Supabase service-role key or account password in browser code or GitHub. Free service plans have usage quotas and limits.
+## Safety and status
+This is an early MVP with browsing, search, category filters, account UI, listing form and request form. Shared account/database functions require Supabase setup. It is not a verified marketplace; meet in public, protect personal information, inspect items, and do not list unsafe or prohibited goods. Add moderation, reporting and request-management tools before scaling.

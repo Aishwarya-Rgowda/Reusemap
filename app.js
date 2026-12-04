@@ -1,92 +1,29 @@
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
-const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_");
-const db=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let currentUser=null,requestItem=null,authMode="signup";
-const $=id=>document.getElementById(id);
-const sampleItems=[
-{id:"s1",title:"Engineering textbooks",category:"Books & learning",condition:"Good",description:"A few engineering textbooks in good readable condition.",area:"Singasandra",city:"Bengaluru",emoji:"📚"},
-{id:"s2",title:"Small study table",category:"Home & furniture",condition:"Used",description:"Study table with minor scratches. Sturdy and usable.",area:"HSR Layout",city:"Bengaluru",emoji:"🪑"},
-{id:"s3",title:"Indoor money plant",category:"Home & furniture",condition:"Good",description:"Healthy plant cutting in a small pot, free to collect.",area:"BTM Layout",city:"Bengaluru",emoji:"🪴"}
-];
-function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2800)}
-function showModal(id){$(id).classList.remove("hidden")}
-function hideModal(id){$(id).classList.add("hidden")}
-document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>hideModal(button.dataset.close)));
-function openAuth(mode="signup"){
- authMode=mode;
- $("auth-title").textContent=mode==="signup"?"Join ReUseMap":"Welcome back";
- $("auth-subtitle").textContent=mode==="signup"?"Create a free account to share or request items.":"Log in to manage your listings and requests.";
- $("auth-submit").textContent=mode==="signup"?"Create account":"Log in";
- $("auth-switch").innerHTML=mode==="signup"?'Already a member? <button type="button" id="switch-to-login">Log in</button>':'New here? <button type="button" id="switch-to-signup">Create an account</button>';
- $("auth-message").textContent="";showModal("auth-modal");
-}
-$("login-open").onclick=()=>openAuth("login");
-$("signup-open").onclick=()=>openAuth("signup");
-$("auth-switch").addEventListener("click",event=>{if(event.target.id==="switch-to-login")openAuth("login");if(event.target.id==="switch-to-signup")openAuth("signup")});
-$("post-hero").onclick=$("post-browse").onclick=()=>{if(!currentUser){openAuth();return}showModal("post-modal")};
-$("logout").onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;updateAccount();toast("You have logged out.")};
-function updateAccount(){
- $("login-open").classList.toggle("hidden",!!currentUser);
- $("signup-open").classList.toggle("hidden",!!currentUser);
- $("logout").classList.toggle("hidden",!currentUser);
- $("user-label").textContent=currentUser?currentUser.email:"";
-}
-$("auth-form").addEventListener("submit",async event=>{
- event.preventDefault();
- if(!db){$("auth-message").textContent="Database is not connected yet. Follow SETUP.md to connect the free backend.";return}
- const email=$("auth-email").value.trim(),password=$("auth-password").value;
- const result=authMode==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
- if(result.error){$("auth-message").textContent=result.error.message;return}
- if(authMode==="signup"&&!result.data.session){$("auth-message").textContent="Check your email to confirm your account, then log in.";return}
- currentUser=result.data.user;updateAccount();hideModal("auth-modal");toast("Welcome to ReUseMap!");loadItems();
-});
-async function loadItems(){
- if(!db){renderItems(sampleItems);$("status-note").textContent="Preview mode: sample listings are shown. Connect Supabase to publish real community listings.";return}
- const {data,error}=await db.from("items").select("*").eq("status","available").order("created_at",{ascending:false});
- if(error){$("status-note").textContent="Could not load listings: "+error.message;renderItems([]);return}
- $("status-note").textContent=data.length+" free item"+(data.length===1?"":"s")+" shared by the community.";renderItems(data);
-}
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
-function emojiFor(category){return category==="Books & learning"?"📚":category==="Home & furniture"?"🪑":category==="Electronics"?"🎧":category==="Clothing"?"👕":category==="Kids & toys"?"🧸":category==="Sports & outdoors"?"🚲":category==="Kitchen"?"🍳":"🎁"}
-function renderItems(items){
- const query=$("search").value.toLowerCase(),category=$("category").value,condition=$("condition").value,sort=$("sort").value;
- let filtered=items.filter(item=>(!query||[item.title,item.description,item.area,item.city].join(" ").toLowerCase().includes(query))&&(!category||item.category===category)&&(!condition||item.condition===condition));
- if(sort==="old")filtered.reverse();
- $("items-grid").innerHTML=filtered.map(item=>`<article class="item-card"><div class="item-photo">${item.image_url?`<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}">`:`<span>${item.emoji||emojiFor(item.category)}</span>`}<span class="free-tag">FREE · GIVEAWAY</span></div><div class="item-content"><div class="item-meta"><span>${escapeHtml(item.category||"Other")}</span><span>${escapeHtml(item.condition||"")}</span></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description||"")}</p><div class="item-bottom"><span class="item-area">⌖ ${escapeHtml(item.area||"")} · ${escapeHtml(item.city||"")}</span><button class="request-btn" data-request="${escapeHtml(item.id)}">Request item ↗</button></div></div></article>`).join("");
- $("empty-state").classList.toggle("hidden",filtered.length>0);
- document.querySelectorAll("[data-request]").forEach(button=>button.onclick=()=>startRequest(items.find(item=>String(item.id)===button.dataset.request)));
-}
-["search","category","condition","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",loadItems));
-$("post-form").addEventListener("submit",async event=>{
- event.preventDefault();
- if(!db||!currentUser){$("post-message").textContent="Please connect the database and log in first.";return}
- const file=$("item-image").files[0];
- if(file&&file.size>3*1024*1024){$("post-message").textContent="Please choose an image under 3 MB.";return}
- const payload={owner_id:currentUser.id,title:$("item-title").value.trim(),category:$("item-category").value,condition:$("item-condition").value,description:$("item-description").value.trim(),area:$("item-area").value.trim(),city:$("item-city").value.trim(),status:"available"};
- if(file){
-  const ext=file.name.split(".").pop().toLowerCase(),path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
-  const {error:uploadError}=await db.storage.from("item-images").upload(path,file,{upsert:false,contentType:file.type});
-  if(uploadError){$("post-message").textContent=uploadError.message;return}
-  payload.image_path=path;payload.image_url=db.storage.from("item-images").getPublicUrl(path).data.publicUrl;
- }
- const {error}=await db.from("items").insert(payload);
- if(error){$("post-message").textContent=error.message;return}
- hideModal("post-modal");$("post-form").reset();$("item-city").value="Bengaluru";toast("Your item is now listed!");loadItems();
-});
-function startRequest(item){
- if(!currentUser){openAuth();toast("Log in to request an item.");return}
- if(!db){toast("Connect the database to send requests.");return}
- requestItem=item;$("request-item-name").textContent=item.title;showModal("request-modal");
-}
-$("request-form").addEventListener("submit",async event=>{
- event.preventDefault();if(!requestItem||!db)return;
- const {error}=await db.from("requests").insert({item_id:requestItem.id,requester_id:currentUser.id,message:$("request-message").value.trim()});
- $("request-feedback").textContent=error?error.message:"Request sent. The giver can review it in their account.";
- if(!error){$("request-form").reset();setTimeout(()=>hideModal("request-modal"),1500)}
-});
-async function init(){
- if(db){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccount()})}
- updateAccount();loadItems();
-}
-init();
+// Add your Supabase Project URL and anon/publishable key here to enable shared accounts and listings.
+const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY';
+const ready=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');
+const db=ready&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const demo=[
+{id:'d1',name:'Solid wood study table',category:'Furniture',area:'HSR Layout, Bengaluru',description:'Sturdy table with a spacious top. Still works perfectly.',emoji:'🪑'},
+{id:'d2',name:'Beginner Python books',category:'Books',area:'Singasandra, Bengaluru',description:'A small set of beginner-friendly programming books.',emoji:'📚'},
+{id:'d3',name:'Desk lamp',category:'Home',area:'BTM Layout, Bengaluru',description:'Working desk lamp, ideal for a study corner.',emoji:'💡'},
+{id:'d4',name:'Wireless keyboard',category:'Electronics',area:'Electronic City, Bengaluru',description:'Basic wireless keyboard. Receiver included.',emoji:'⌨️'},
+{id:'d5',name:'Indoor planter set',category:'Home',area:'Bommanahalli, Bengaluru',description:'Three small planters, clean and ready for a new home.',emoji:'🪴'},
+{id:'d6',name:'Canvas backpack',category:'Other',area:'Koramangala, Bengaluru',description:'Everyday backpack with multiple pockets.',emoji:'🎒'}];
+let items=demo.slice(),category='All',user=null,chosen=null,mode='signup';
+const el=id=>document.getElementById(id),safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function modal(id,on=true){el(id).classList.toggle('hidden',!on)}
+function auth(m){mode=m;el('authTitle').textContent=m==='signup'?'Join ReUseMap':'Welcome back';el('authMsg').textContent='';el('toggleAuth').textContent=m==='signup'?'Already have an account? Log in':'New here? Create an account';modal('authBox')}
+function render(){let q=el('search').value.toLowerCase();let shown=items.filter(x=>(category==='All'||x.category===category)&&[x.name,x.area,x.description].join(' ').toLowerCase().includes(q));el('items').innerHTML=shown.map(x=>'<article class="card"><div class="photo">'+(x.image_url?'<img src="'+safe(x.image_url)+'" style="width:100%;height:100%;object-fit:cover">':(x.emoji||'📦'))+'</div><div class="info"><h3>'+safe(x.name)+'</h3><p>'+safe(x.description)+'</p><div class="meta"><span>⌖ '+safe(x.area)+'</span><button data-id="'+safe(x.id)+'">Request ↗</button></div></div></article>').join('');el('status').textContent=db?'Live community listings. Meet safely.':'Preview examples only. Connect Supabase to share listings with everyone.';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>request(b.dataset.id))}
+async function load(){if(db){let r=await db.from('items').select('*').eq('status','available').order('created_at',{ascending:false});if(!r.error&&r.data)items=r.data.length?r.data:demo}render()}
+function request(id){chosen=items.find(x=>String(x.id)===String(id));if(!user){auth('login');return}el('requestName').textContent=chosen.name+' · '+chosen.area;el('requestMsg').textContent='';modal('requestBox')}
+['login','join'].forEach(id=>el(id).onclick=()=>auth(id==='join'?'signup':'login'));
+['give','give2','list'].forEach(id=>el(id).onclick=()=>user?modal('itemBox'):auth('signup'));
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.add('hidden'));
+el('toggleAuth').onclick=()=>auth(mode==='signup'?'login':'signup');
+el('search').oninput=render;
+el('filters').onclick=e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x===b));render()};
+el('authForm').onsubmit=async e=>{e.preventDefault();if(!db){el('authMsg').textContent='Shared login is not connected yet. Add your Supabase URL and public anon key in app.js.';return}let email=el('email').value,password=el('password').value;let r=mode==='signup'?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(r.error){el('authMsg').textContent=r.error.message;return}user=r.data.user;if(mode==='signup'&&!r.data.session){el('authMsg').textContent='Check your email to confirm your account, then log in.';return}modal('authBox',false);el('login').textContent='Account'};
+el('itemForm').onsubmit=async e=>{e.preventDefault();let row={name:el('name').value.trim(),category:el('category').value,area:el('area').value.trim(),description:el('desc').value.trim(),owner_id:user.id,status:'available'};if(db){let r=await db.from('items').insert(row).select().single();if(r.error){el('itemMsg').textContent=r.error.message;return}items.unshift(r.data)}else{items.unshift({...row,id:'local'+Date.now(),emoji:'📦'})}modal('itemBox',false);e.target.reset();render();};
+el('requestForm').onsubmit=async e=>{e.preventDefault();if(!db){el('requestMsg').textContent='Requests become available after the shared database is connected.';return}let r=await db.from('requests').insert({item_id:chosen.id,requester_id:user.id,message:el('message').value,status:'pending'});el('requestMsg').textContent=r.error?r.error.message:'Request sent!';if(!r.error)setTimeout(()=>modal('requestBox',false),1000)};
+(async()=>{if(db){let r=await db.auth.getSession();user=r.data.session?.user||null}await load()})();
