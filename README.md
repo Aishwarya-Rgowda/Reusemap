@@ -1,19 +1,20 @@
-# Aishwarya — Portfolio Website
+# ReUseMap
 
-A responsive, single-page student portfolio website.
+**Give useful things a second life.** ReUseMap is a community reuse platform where people can offer usable items for free, discover local giveaways, and request items.
 
-## Publish with GitHub Pages (phone-friendly)
-1. Sign in to GitHub and create a **new public repository** named `aishwarya-portfolio`.
-2. Choose **Add file → Upload files** and upload `index.html` from this folder.
-3. Commit the file to the `main` branch.
-4. Open the repository **Settings → Pages**.
-5. Under Build and deployment, choose **Deploy from a branch**, branch `main`, folder `/(root)`, then Save.
-6. Wait a few minutes. Your website should appear at:
-   `https://aishwarya-rgowda.github.io/aishwarya-portfolio/`
+## Features in this starter
+- Responsive public browse page with search and category/condition filters
+- Sample listings for preview mode
+- Email/password sign-up and login using Supabase Auth
+- Authenticated item listing with optional image upload
+- Item request submission
+- Row Level Security policies for items, requests and image storage
 
-Check the generated URL in GitHub Pages before submitting it. This repository name is a suggestion; the final URL depends on the account and repository settings.
+## Stack
+HTML, CSS, JavaScript, Supabase (Auth, Postgres, Storage), GitHub Pages.
 
-## Before submitting
-- Confirm every skill listed is something you can discuss.
-- Update project descriptions and add direct repository links for the projects you actually completed.
-- Add an email address if you want recruiters to contact you directly.
+## Important status
+The website frontend is published from this repository when GitHub Pages is enabled. The live database is **not connected yet**: the Supabase URL and publishable key in `app.js` are placeholders. Until those are configured, the website shows demo listings and sign-up/listing/request actions will not persist.
+
+## Setup
+See [SETUP.md](SETUP.md). Run [supabase/schema.sql](supabase/schema.sql) in the Supabase SQL Editor. Never put a Supabase service-role key or account password in browser code or GitHub. Free service plans have usage quotas and limits.

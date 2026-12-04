@@ -1,63 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Aishwarya's student portfolio — projects, skills, education and internship experience.">
-<title>Aishwarya | Portfolio</title>
-<style>
-:root{--navy:#14213d;--blue:#3157a4;--lav:#eef2ff;--ink:#202638;--muted:#5f687a;--white:#fff;--line:#e5e9f2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f8faff;line-height:1.65}
-a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{width:min(1080px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-weight:850;color:var(--navy);letter-spacing:.3px}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:.94rem}.navlinks a{color:var(--ink)}
-.hero{padding:82px 0 70px;background:linear-gradient(135deg,#eef2ff 0%,#fff 58%,#e8f5ff 100%)}
-.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:44px;align-items:center}
-.eyebrow{color:var(--blue);font-weight:750;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
-h1{font-size:clamp(2.6rem,7vw,4.7rem);line-height:1.06;letter-spacing:-2px;margin:12px 0 18px;color:var(--navy)}
-.hero p{font-size:1.1rem;color:var(--muted);max-width:650px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;border-radius:12px;padding:12px 18px;font-weight:700;border:1px solid var(--blue)}
-.btn.primary{background:var(--blue);color:white}.btn.secondary{background:white;color:var(--blue)}
-.profile-card{background:white;border:1px solid var(--line);border-radius:26px;padding:28px;text-align:center;box-shadow:0 18px 55px rgba(20,33,61,.08)}
-.avatar{width:112px;height:112px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3157a4,#809cf0);color:white;font-size:2.5rem;font-weight:800;border:6px solid #eef2ff}
-.profile-card h2{margin:4px 0;color:var(--navy)}.profile-card p{margin:2px 0;color:var(--muted);font-size:.95rem}
-section{padding:66px 0}.section-title{font-size:2rem;line-height:1.2;color:var(--navy);margin:0 0 10px}.section-intro{color:var(--muted);margin:0 0 28px;max-width:720px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 26px rgba(20,33,61,.035)}
-.card h3{color:var(--navy);margin:0 0 8px}.card p{margin:0;color:var(--muted)}
-.tags{display:flex;gap:9px;flex-wrap:wrap}.tag{background:var(--lav);color:#293e7a;padding:8px 12px;border-radius:999px;font-size:.92rem;font-weight:650}
-.timeline{border-left:3px solid #cdd8ff;padding-left:20px}.timeline .card{margin-bottom:16px}
-.contact{background:var(--navy);color:white}.contact .section-title{color:white}.contact .section-intro{color:#d8e0f5}.contact .card{background:#1e2f53;border-color:#3c4d70}.contact .card h3{color:white}.contact .card p{color:#e0e7f5}.contact a{color:#c7d6ff}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:.9rem}
-@media(max-width:720px){.hero{padding:56px 0}.hero-grid{grid-template-columns:1fr;gap:28px}.profile-card{max-width:390px}.navlinks{gap:11px;font-size:.84rem}.cards{grid-template-columns:1fr}section{padding:48px 0}h1{letter-spacing:-1px}}
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Give useful things a second life. Find and share free items in your community.">
+  <title>ReUseMap — Give things a second life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><nav class="wrap"><a class="logo" href="#home">AISHWARYA</a><div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav></header>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">↗</span><span>ReUse<span class="brand-green">Map</span><small>GOOD THINGS, PASSED ON</small></span></a>
+  <nav><a href="#browse">Explore items</a><a href="#how">How it works</a></nav>
+  <div class="account-actions"><span id="user-label" class="user-label"></span><button id="login-open" class="btn btn-outline">Log in</button><button id="signup-open" class="btn btn-dark">Join free</button><button id="logout" class="btn btn-outline hidden">Log out</button></div>
+</header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid">
-<div><div class="eyebrow">Computer Science Engineering Student</div><h1>Hello, I'm<br>Aishwarya.</h1>
-<p>I'm a Computer Science Engineering student at The Oxford College of Engineering, Bengaluru. I'm building my skills through academic projects, hands-on learning, and a curiosity for technology.</p>
-<div class="actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn secondary" href="#contact">Get in touch</a></div></div>
-<div class="profile-card"><div class="avatar">A</div><h2>Aishwarya</h2><p>B.E. Computer Science Engineering</p><p>Bengaluru, India</p></div>
-</div></section>
-<section id="about"><div class="wrap"><h2 class="section-title">About Me</h2><p class="section-intro">I am eager to start my professional journey, strengthen my technical foundation, and contribute to practical solutions. I value learning, teamwork, and continuous improvement.</p><div class="cards"><article class="card"><h3>What I'm working toward</h3><p>Growing as an entry-level technology professional by applying what I learn to projects and real-world challenges.</p></article><article class="card"><h3>My approach</h3><p>Learning step by step, practicing consistently, and improving through feedback and hands-on experience.</p></article></div></div></section>
-<section id="skills" style="background:#f0f4ff"><div class="wrap"><h2 class="section-title">Skills</h2><p class="section-intro">A growing set of technical skills. Keep this list aligned with the tools and concepts you can confidently discuss in an interview.</p><div class="tags"><span class="tag">Python (fundamentals)</span><span class="tag">SQL / Databases</span><span class="tag">HTML &amp; CSS</span><span class="tag">Data Analytics</span><span class="tag">GitHub</span><span class="tag">Problem Solving</span></div></div></section>
-<section id="projects"><div class="wrap"><h2 class="section-title">Projects</h2><p class="section-intro">Selected academic and practice projects.</p><div class="cards">
-<article class="card"><h3>Supermarket Sales Analytics</h3><p>Analyzed supermarket sales data to explore patterns and present useful business insights. Built as a data analytics project.</p><p style="margin-top:14px"><a href="https://github.com/Aishwarya-Rgowda" target="_blank" rel="noopener">View on GitHub →</a></p></article>
-<article class="card"><h3>Road Accident Analytics Dashboard</h3><p>Dashboard project focused on exploring road accident records and communicating findings through data visualizations.</p><p style="margin-top:14px"><a href="https://github.com/Aishwarya-Rgowda" target="_blank" rel="noopener">View GitHub profile →</a></p></article>
-</div><p class="section-intro" style="margin-top:18px;font-size:.9rem">Add direct repository links and update project descriptions to match your exact contributions before interviews.</p></div></section>
-<section id="education" style="background:#f0f4ff"><div class="wrap"><h2 class="section-title">Education &amp; Experience</h2><div class="timeline">
-<article class="card"><h3>B.E. — Computer Science Engineering</h3><p>The Oxford College of Engineering · Bengaluru, Karnataka</p></article>
-<article class="card"><h3>Top Grade Innovation — 2-month course/internship</h3><p>Completed an AWS-focused learning experience with hands-on project work. Currently exploring broader software and data-related career opportunities.</p></article>
-</div></div></section>
-<section class="contact" id="contact"><div class="wrap"><h2 class="section-title">Let's Connect</h2><p class="section-intro">Thank you for visiting my portfolio. Feel free to connect with me through the links below.</p><div class="cards">
-<article class="card"><h3>GitHub</h3><p>Projects and code</p><p style="margin-top:10px"><a href="https://github.com/Aishwarya-Rgowda" target="_blank" rel="noopener">github.com/Aishwarya-Rgowda ↗</a></p></article>
-<article class="card"><h3>LinkedIn</h3><p>Professional profile</p><p style="margin-top:10px"><a href="https://www.linkedin.com/in/aishwarya-r-5b32b8291/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></p></article>
-</div></div></section>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> A COMMUNITY THAT SHARES</div>
+      <h1>One person's unused<br>is another person's <em>useful.</em></h1>
+      <p>Pass on the things you no longer need. Find something useful nearby. No selling, no bargaining — just a little more sharing.</p>
+      <div class="hero-actions"><a class="btn btn-green" href="#browse">Find free items <span>↗</span></a><button class="btn btn-white" id="post-hero">Give something away <span>＋</span></button></div>
+      <div class="trust-line"><span>♻</span> Keep good things in use, and out of landfills.</div>
+    </div>
+    <div class="hero-art">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card card-book"><span>📚</span><b>Books</b><small>Pass on a story</small></div>
+      <div class="art-card card-plant"><span>🪴</span><b>Home & living</b><small>Make room for new</small></div>
+      <div class="art-card card-cycle"><span>🚲</span><b>Sports & outdoors</b><small>Ready for another ride</small></div>
+      <div class="art-center"><span>♻</span><b>Reuse more.</b><b>Waste less.</b></div>
+      <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+    </div>
+  </section>
+  <section class="impact-strip">
+    <div><strong>Give freely</strong><span>No price tags or payments</span></div><div><strong>Find locally</strong><span>Discover items in your area</span></div><div><strong>Keep it circular</strong><span>Help useful things live longer</span></div>
+  </section>
+  <section id="browse" class="browse-section">
+    <div class="section-heading"><div><div class="eyebrow">THE COMMUNITY SHELF</div><h2>Find your next useful thing.</h2><p>Everything listed here is offered for free.</p></div><button class="btn btn-dark" id="post-browse">＋ List an item</button></div>
+    <div class="filters">
+      <label class="searchbox"><span>⌕</span><input id="search" placeholder="Search books, furniture, gadgets…"></label>
+      <select id="category"><option value="">All categories</option><option>Books & learning</option><option>Home & furniture</option><option>Electronics</option><option>Clothing</option><option>Kids & toys</option><option>Sports & outdoors</option><option>Kitchen</option><option>Other</option></select>
+      <select id="condition"><option value="">Any condition</option><option>Like new</option><option>Good</option><option>Used</option></select>
+      <select id="sort"><option value="new">Recently added</option><option value="old">Oldest first</option></select>
+    </div>
+    <div id="status-note" class="notice">Connect your free database to publish and discover community listings. Sample cards below show how the site works.</div>
+    <div id="items-grid" class="items-grid"></div>
+    <div id="empty-state" class="empty-state hidden"><div>🌱</div><h3>No items found</h3><p>Try another search or category.</p></div>
+  </section>
+  <section id="how" class="how-section">
+    <div class="eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. A better kind of sharing.</h2>
+    <div class="steps">
+      <article><div class="step-no">01</div><div class="step-icon">📸</div><h3>List what you can share</h3><p>Add a photo, a short description and your area. Listing is free.</p></article>
+      <article><div class="step-no">02</div><div class="step-icon">🔎</div><h3>Find something useful</h3><p>Browse items offered by people in your community.</p></article>
+      <article><div class="step-no">03</div><div class="step-icon">🤝</div><h3>Connect and collect</h3><p>Send a request. Agree on a safe public handover place.</p></article>
+    </div>
+  </section>
+  <section class="safety"><div class="safety-icon">🛡️</div><div><h3>Share thoughtfully. Meet safely.</h3><p>Never share passwords, OTPs or payment details. Arrange collection in a public place, take someone along if possible, and report suspicious listings.</p></div></section>
 </main>
-<footer>© <span id="year">2026</span> Aishwarya · Student Portfolio</footer>
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>ReUse<span class="brand-green">Map</span><small>GOOD THINGS, PASSED ON</small></span></a><span>Made for communities. Built to keep useful things moving.</span><span>© 2026 ReUseMap</span></footer>
+
+<div id="auth-modal" class="modal hidden"><div class="modal-panel"><button class="close" data-close="auth-modal">×</button><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h2 id="auth-title">Join ReUseMap</h2><p id="auth-subtitle">Create a free account to share or request items.</p><form id="auth-form"><label>Email<input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label><button class="btn btn-green full" id="auth-submit">Create account</button></form><p class="switch-auth" id="auth-switch">Already a member? <button type="button" id="switch-to-login">Log in</button></p><div id="auth-message" class="form-message"></div></div></div>
+
+<div id="post-modal" class="modal hidden"><div class="modal-panel modal-wide"><button class="close" data-close="post-modal">×</button><div class="eyebrow">PASS IT FORWARD</div><h2>List something useful.</h2><p>Only list items that are safe, legal and genuinely free.</p>
+<form id="post-form" class="form-grid">
+<label class="span-two">Item name<input id="item-title" maxlength="80" required placeholder="e.g. Engineering textbooks"></label>
+<label>Category<select id="item-category" required><option value="">Choose category</option><option>Books & learning</option><option>Home & furniture</option><option>Electronics</option><option>Clothing</option><option>Kids & toys</option><option>Sports & outdoors</option><option>Kitchen</option><option>Other</option></select></label>
+<label>Condition<select id="item-condition" required><option value="">Choose condition</option><option>Like new</option><option>Good</option><option>Used</option></select></label>
+<label class="span-two">Description<textarea id="item-description" maxlength="500" rows="3" required placeholder="Describe the item honestly, including any defects."></textarea></label>
+<label>Area / neighbourhood<input id="item-area" maxlength="80" required placeholder="e.g. Singasandra"></label>
+<label>City<input id="item-city" maxlength="60" value="Bengaluru" required></label>
+<label class="span-two">Photo (optional)<input id="item-image" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG or WebP; keep it under 3 MB.</small></label>
+<div class="span-two"><button class="btn btn-green full" type="submit">Publish free listing</button><div id="post-message" class="form-message"></div></div>
+</form></div></div>
+
+<div id="request-modal" class="modal hidden"><div class="modal-panel"><button class="close" data-close="request-modal">×</button><div class="eyebrow">ASK FOR THIS ITEM</div><h2>Send a request</h2><p id="request-item-name"></p><form id="request-form"><label>Message to the giver<textarea id="request-message" rows="4" maxlength="400" required placeholder="Hi! I would love to collect this item. Is it still available?"></textarea></label><button class="btn btn-green full">Send request</button><div id="request-feedback" class="form-message"></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
 </body></html>
