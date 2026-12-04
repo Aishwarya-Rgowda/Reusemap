@@ -1,6 +1,6 @@
 // Add your Supabase Project URL and anon/publishable key here to enable shared accounts and listings.
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY';
+const SUPABASE_URL='https://hhejlkdoryvnxvjzipve.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_rhkbnStQaUrQDQZWhJS-4Q_Alybmorm';
 const ready=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');
 const db=ready&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const demo=[
