@@ -37,6 +37,8 @@ create policy "Users create requests" on public.requests for insert to authentic
 create policy "Requester or owner views requests" on public.requests for select to authenticated using(auth.uid()=requester_id or exists(select 1 from public.items i where i.id=item_id and i.owner_id=auth.uid()));
 create policy "Requester deletes own pending request" on public.requests for delete to authenticated using(auth.uid()=requester_id and status='pending');
 create policy "Item owners update request status" on public.requests for update to authenticated using(exists(select 1 from public.items i where i.id=item_id and i.owner_id=auth.uid())) with check(exists(select 1 from public.items i where i.id=item_id and i.owner_id=auth.uid()));
+revoke update on public.requests from authenticated;
+grant update(status) on public.requests to authenticated;
 create index if not exists items_status_created_idx on public.items(status,created_at desc);
 create index if not exists items_owner_created_idx on public.items(owner_id,created_at desc);
 create index if not exists requests_item_created_idx on public.requests(item_id,created_at desc);
